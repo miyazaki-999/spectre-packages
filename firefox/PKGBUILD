@@ -1,0 +1,26 @@
+# Maintainer: Ammo Linux Developer <youremail@ammolinux.org>
+pkgname=firefox-ammo
+pkgver=130.0
+pkgrel=1
+pkgdesc="Peramban Web Firefox versi cepat untuk Ammo Linux"
+arch=('x86_64')
+url="https://mozilla.org"
+license=('MPL' 'GPL' 'LGPL')
+depends=('gtk3' 'libxt' 'mime-types' 'dbus-glib' 'ffmpeg' 'nss' 'ttf-font')
+provides=('firefox')
+conflicts=('firefox')
+# Mengambil langsung biner resmi bahasa Inggris-AS dari server Mozilla
+source=("https://mozilla.net{pkgver}/linux-x86_64/en-US/firefox-${pkgver}.tar.bz2")
+sha256sums=('SKIP')
+
+package() {
+  # Membuat direktori tujuan di sistem Ammo Linux
+  mkdir -p "${pkgdir}/usr/lib"
+  mkdir -p "${pkgdir}/usr/bin"
+
+  # Menyalin folder aplikasi Firefox hasil ekstrak
+  cp -r "${srcdir}/firefox" "${pkgdir}/usr/lib/firefox-ammo"
+
+  # Membuat tautan shortcut (symlink) agar bisa dipanggil lewat terminal/menu
+  ln -s /usr/lib/firefox-ammo/firefox "${pkgdir}/usr/bin/firefox"
+}
